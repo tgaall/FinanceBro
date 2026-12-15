@@ -1,0 +1,23 @@
+# Secrets and local config
+.env
+*.pem
+*.key
+
+# Virtual environment
+.venv/
+
+# Tooling caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# OS and editors
+.DS_Store
+.idea/
+
+# Local data
+*.sqlite3

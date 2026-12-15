@@ -1,0 +1,26 @@
+[project]
+name = "financebro"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "alembic",
+    "pydantic-settings",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest",
+    "httpx",   # нужен для тестирования FastAPI через TestClient
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]  # базовые правила: ошибки, pyflakes, сортировка импортов, modern py, bugbear
