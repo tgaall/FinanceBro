@@ -4,7 +4,16 @@ from datetime import datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DECIMAL, CheckConstraint, DateTime, ForeignKey, Integer, String
+from sqlalchemy import (
+    DECIMAL,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.backend.models.Base import Base
@@ -33,11 +42,16 @@ class Subscription(Base):
             "status IN ('active', 'trial', 'archived')",
             name="ck_subscriptions_status",
         ),
+        CheckConstraint(
+            "remind_days_before BETWEEN 0 AND 30",
+            name="ck_subscriptions_remind_days_before",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     name: Mapped[str] = mapped_column(String(50), nullable=False)
+    plan: Mapped[str | None] = mapped_column(String(100), nullable=True, default=None)
     price: Mapped[Decimal] = mapped_column(DECIMAL(19, 4), nullable=False)
     currency: Mapped[str] = mapped_column(
         String(3), default="RUB", server_default="RUB"
@@ -49,6 +63,19 @@ class Subscription(Base):
     )
     trial_ends_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True, default=None
+    )
+    category: Mapped[str | None] = mapped_column(
+        String(50), nullable=True, default=None
+    )
+    official_url: Mapped[str | None] = mapped_column(
+        String(500), nullable=True, default=None
+    )
+    note: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    remind_days_before: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, default=None
+    )
+    reminders_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True, server_default="true"
     )
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default="active", server_default="active"
